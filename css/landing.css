@@ -1,0 +1,132 @@
+/* Landing page. Colors come from css/nav.css. */
+.landing {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 64px);
+  padding: 32px 16px;
+  overflow: hidden;
+}
+
+/* four planets to a row; a shorter last row is centered */
+.planets {
+  --size: clamp(60px, min(16vw, (100vh - 64px) / 3.55 - 67px), 220px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: calc(12px + var(--size) * 0.2);
+  width: min(100%, var(--size) * 6.4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.superchat {
+  display: grid;
+  justify-items: center;
+  gap: calc(8px + var(--size) * 0.04);
+  width: 25%;
+}
+.name {
+  color: var(--text);
+  font-size: clamp(0.75rem, 1.6vw, 1rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+.name small { display: block; color: #94a3b8; font-size: 0.85em; font-weight: 400; }
+
+/* ---- a planet with its animal inside ---- */
+.body {
+  position: relative;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  transform-origin: 50% 90%;
+}
+.globe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, var(--glow) 0%, var(--color) 48%, color-mix(in srgb, var(--color) 35%, #020618) 100%);
+  box-shadow: 0 0 calc(var(--size) * 0.3) color-mix(in srgb, var(--color) 40%, transparent);
+}
+
+.animal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--size) * 0.56);
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+/* cloud bands that drift across, in front of the animal */
+.surface {
+  position: absolute;
+  inset: 0 -100% 0 0;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(255, 255, 255, 0.16) 18%, transparent 34%,
+    rgba(0, 0, 0, 0.14) 55%, transparent 70%, rgba(255, 255, 255, 0.1) 86%, transparent 100%) 0 0 / 50% 100%;
+}
+/* curved shading and highlight, so the animal sits behind the surface */
+.glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 32% 16%, rgba(255, 255, 255, 0.6) 0%, transparent 30%);
+  box-shadow:
+    inset calc(var(--size) * -0.07) calc(var(--size) * -0.09) calc(var(--size) * 0.18) rgba(2, 6, 24, 0.6),
+    inset 0 0 calc(var(--size) * 0.09) var(--glow);
+}
+.ring {
+  position: absolute;
+  z-index: 1;
+  left: -32%;
+  top: 34%;
+  width: 164%;
+  height: 34%;
+  border: calc(var(--size) * 0.05) solid #d6a060;
+  border-radius: 50%;
+  transform: rotate(-16deg);
+}
+.ring--back  { z-index: 0; clip-path: inset(0 0 50% 0); opacity: 0.7; }
+.ring--front { clip-path: inset(50% 0 0 0); }
+
+/* ---- motions: the animals' own, now moving the whole planet ----
+   The planet does the moving; the turn from side to side happens
+   inside it, so the globe always stays round. */
+.motion-prowl { --move: prowl; --time: 5.2s; --turn: 32deg; }
+.motion-swim  { --move: swim;  --time: 4.6s; --turn: 24deg; }
+.motion-fly   { --move: fly;   --time: 3.8s; --turn: 14deg; }
+.motion-glide { --move: glide; --time: 6s;   --turn: 26deg; }
+
+.body    { animation: var(--move) var(--time) ease-in-out var(--delay) infinite; }
+.animal  { animation: turn var(--time) ease-in-out var(--delay) infinite; }
+.surface { animation: drift 9s linear var(--delay) infinite; }
+
+@keyframes prowl {
+  0%, 100% { transform: translateX(-7%); }
+  25%, 75% { transform: translateY(-3%); }
+  50%      { transform: translateX(7%); }
+}
+@keyframes swim {
+  0%, 100% { transform: translate(-6%, 0) rotate(-8deg); }
+  50%      { transform: translate(6%, -7%) rotate(8deg); }
+}
+@keyframes fly {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-14%) rotate(6deg) scale(1.05); }
+}
+@keyframes glide {
+  0%, 100% { transform: translateX(-5%) rotate(-2deg); }
+  50%      { transform: translate(5%, -4%) rotate(2deg); }
+}
+@keyframes turn {
+  0%, 100% { transform: perspective(400px) rotateY(calc(var(--turn) * -1)); }
+  50%      { transform: perspective(400px) rotateY(var(--turn)); }
+}
+@keyframes drift { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .body, .animal, .surface { animation: none; }
+}

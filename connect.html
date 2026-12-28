@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect with Bitfriendly account — Bitfriendly</title>
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/pages.js" defer></script>
+</head>
+<body>
+  <!-- No nav here on purpose: this page deals with a password or secret phrase. -->
+  <main class="auth auth--no-nav">
+    <section class="card card--wide">
+      <div class="warn-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h1 class="center">This Secret Phrase is the Master key to your Wallet</h1>
+      <p class="sub">Please read and understand the following security guidelines.</p>
+      <div class="guides">
+        <div class="guide"><span class="n">1</span><p>Your 12-Words Secret Phrase is the Master Key to Your Wallet. Anyone that has Your Secret Phrase can access and take Your Asset.</p></div>
+        <div class="guide"><span class="n">2</span><p>Bitfriendly Wallet does not keep a copy of Your Secret Phrase.</p></div>
+        <div class="guide"><span class="n">3</span><p>Saving this Digitally in Plain Text is NOT Recommended. Examples include Screenshots, text files, or Emailing Yourself.</p></div>
+        <div class="guide"><span class="n">4</span><p>Write Down Your Secret Phrase and Store it in a Secure Offline Location!</p></div>
+      </div>
+      <div class="divider"></div>
+      <p class="center sub" style="margin-bottom:0">Check the box and click continue to confirm you understand the importance of your secret phrase.</p>
+      <label class="check"><input id="understand" type="checkbox"> I understand</label>
+      <button class="btn-primary btn-auto" id="continueBtn" type="button" disabled>Continue
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <p class="foot"><a href="index.html">Cancel and go back home</a></p>
+    </section>
+  </main>
+</body>
+</html>
