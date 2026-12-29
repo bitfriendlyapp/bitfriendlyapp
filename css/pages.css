@@ -82,7 +82,7 @@ main.auth--no-nav { min-height: 100vh; }
   color: var(--muted, #94a3b8);
   line-height: 1.5;
 }
-.foot a { color: inherit; }
+.foot a { display: inline-block; padding: 10px; color: inherit; }
 .foot a:hover { color: var(--text); }
 .foot-row { display: flex; justify-content: space-between; margin-top: 18px; font-size: 0.85rem; }
 .foot-row a { color: var(--muted, #94a3b8); text-decoration: none; }

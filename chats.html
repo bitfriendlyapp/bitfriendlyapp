@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chats — Bitfriendly</title>
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/superchat.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/chats.css">
+  <script src="js/nav.js" defer></script>
+  <script src="js/superchats.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/posts.js" defer></script>
+  <script src="js/chats.js" defer></script>
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <!-- People and messages are filled in by js/chats.js -->
+  <main class="chats" id="chats">
+    <section class="people" aria-label="People">
+      <div class="people-head">
+        <h1>Chats</h1>
+        <input id="search" type="search" placeholder="Search people" aria-label="Search people" autocomplete="off">
+      </div>
+      <ul id="people"></ul>
+    </section>
+
+    <section class="chat" aria-label="Conversation">
+      <header class="chat-head" id="chatHead"></header>
+      <div class="messages" id="messages" role="log" tabindex="0" aria-label="Messages"></div>
+      <form class="composer" id="composer">
+        <button type="button" class="round" id="plus" aria-label="Add a superchat or file" aria-expanded="false" aria-controls="tray"></button>
+        <div class="tray" id="tray" hidden>
+          <button type="button" id="sendSuperchat"><span aria-hidden="true">🪐</span> Send a superchat</button>
+          <button type="button" id="attach"><span aria-hidden="true">📎</span> Attach file or photo</button>
+        </div>
+        <input type="file" id="file" multiple hidden>
+        <textarea id="text" rows="1" maxlength="2000" placeholder="Type a message" aria-label="Message"></textarea>
+        <button class="round round--send" id="send" aria-label="Send message" disabled></button>
+      </form>
+    </section>
+
+    <div class="no-chat">
+      <h2>Your chats</h2>
+      <p>Pick a person and start chatting, or share a superchat from the <a href="marketplace.html">Marketplace</a>.</p>
+    </div>
+  </main>
+  <dialog class="dialog" id="dialog" aria-labelledby="dialogTitle"></dialog>
+</body>
+</html>

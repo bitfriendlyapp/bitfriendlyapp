@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activate your account — Bitfriendly</title>
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/nav.js" defer></script>
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+  <main class="auth">
+    <form class="card" onsubmit="return false">
+      <h1 class="center">Activate Your Bitfriendly Wallet</h1>
+      <p class="sub">Complete payment to activate your account.</p>
+      <div class="qr">QR code<br>appears here</div>
+      <div class="field">
+        <label for="addr">Wallet Address</label>
+        <input id="addr" type="text" placeholder="Your wallet address">
+      </div>
+      <div class="note">You need $10 to activate your Bitfriendly user account.</div>
+      <div class="progress-head"><span>Confirmation</span><span>0 of 3</span></div>
+      <div class="bar"><div style="width:0%"></div></div>
+      <button class="btn-primary" type="submit">Activate</button>
+    </form>
+  </main>
+</body>
+</html>

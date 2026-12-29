@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketplace — Bitfriendly</title>
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/superchat.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/marketplace.css">
+  <script src="js/nav.js" defer></script>
+  <script src="js/superchats.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/posts.js" defer></script>
+  <script src="js/marketplace.js" defer></script>
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <main class="portfolio" id="marketplace">
+    <div class="market-head">
+      <h1>Marketplace feed</h1>
+      <button type="button" class="btn" data-do="pick">List a superchat</button>
+    </div>
+    <div class="market-controls">
+      <input id="search" type="search" placeholder="Search animal or seller" aria-label="Search animal or seller" autocomplete="off">
+      <select id="sort" aria-label="Sort">
+        <option value="newest">Newest first</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+      </select>
+    </div>
+    <p class="muted" id="count" role="status"></p>
+
+    <!-- Filled in by js/marketplace.js -->
+    <ul class="rows" id="rows"></ul>
+  </main>
+  <dialog class="dialog" id="dialog" aria-labelledby="dialogTitle"></dialog>
+</body>
+</html>

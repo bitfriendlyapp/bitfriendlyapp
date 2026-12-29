@@ -18,6 +18,19 @@
       <img src="${LOGO}" alt="" height="32">
       <span>Bitfriendly</span>
     </a>
+    <div class="nav-actions">
+    <a class="connect-btn market-btn" href="marketplace.html" aria-label="Marketplace"${document.getElementById('marketplace') ? ' aria-current="page"' : ''}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 4h18l1 5a3.3 3.3 0 0 1-6.6 0 3.4 3.4 0 0 1-6.8 0A3.3 3.3 0 0 1 2 9z"/><path d="M10 20v-6h4v6"/></svg>
+      <span>Marketplace</span>
+    </a>
+    <a class="connect-btn market-btn" href="chats.html" aria-label="Chats"${document.getElementById('chats') ? ' aria-current="page"' : ''}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      <span>Chats</span>
+    </a>
+    <a class="connect-btn value-btn" href="portfolio.html" aria-label="Portfolio value"${document.getElementById('portfolio') ? ' aria-current="page"' : ''}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M10 3 8 9l4 12 4-12-2-6"/></svg>
+      <span>Portfolio value</span>
+    </a>
     <div class="connect">
       <button type="button" class="connect-btn" aria-expanded="false" aria-controls="connectPanel">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg>
@@ -31,10 +44,11 @@
             : `<li><button type="button" data-soon="${label}">${label}</button></li>`
         ).join('')}
       </ul>
+    </div>
     </div>`;
 
   const connect = nav.querySelector('.connect');
-  const btn = nav.querySelector('.connect-btn');
+  const btn = connect.querySelector('.connect-btn');
   const panel = nav.querySelector('.connect-panel');
 
   const setOpen = (open) => {
@@ -42,20 +56,25 @@
     btn.setAttribute('aria-expanded', open);
   };
 
-  // Placeholder for links without a page yet.
+  // Short messages under the nav. Other scripts can call navToast('...') too,
+  // with an optional link: navToast('Sent', { href: 'chats.html', label: 'Open chats' }).
   const toast = document.createElement('p');
   toast.className = 'nav-toast';
   toast.setAttribute('role', 'status');
   nav.appendChild(toast);
   let toastTimer;
+  window.navToast = (message, link) => {
+    toast.textContent = message;
+    if (link) toast.append(' ', Object.assign(document.createElement('a'), { href: link.href, textContent: link.label }));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.textContent = ''; }, link ? 6000 : 3000);
+  };
   panel.addEventListener('click', (e) => {
     const soon = e.target.closest('[data-soon]');
     if (!soon) return;
     setOpen(false);
     btn.focus();
-    toast.textContent = `${soon.dataset.soon} isn't available yet.`;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast.textContent = ''; }, 2500);
+    navToast(`${soon.dataset.soon} isn't available yet.`);
   });
 
   btn.addEventListener('click', () => setOpen(panel.hidden));
